@@ -50,7 +50,11 @@ class SimulationConfig:
     consecutive_required: int = 3
     extra_cycles: int = 3
 
+
+    initial_state_activity: float = 0.5
+
     K_override: float | None = None
+
 
     # initial state
     @property
@@ -58,14 +62,9 @@ class SimulationConfig:
         import numpy as np
         state = np.zeros(2*self.N_muscular + 2*self.N_controls)
 
-        state[
-            2*self.N_muscular:
-            2*self.N_muscular + self.N_controls
-        ] = 0.5
+        state[2*self.N_muscular:2*self.N_muscular + self.N_controls] = self.initial_state_activity
 
-        state[
-            2*self.N_muscular + self.N_controls:
-        ] = -0.5
+        state[2*self.N_muscular + self.N_controls:] = -self.initial_state_activity
 
         return state
     

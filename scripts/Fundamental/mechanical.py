@@ -187,7 +187,7 @@ def example4(config, ODEs):
 
 
         t += dt
-        print(np.round(t,2))
+        # print(np.round(t,2))
 
         betas = A_V - A_D
 
